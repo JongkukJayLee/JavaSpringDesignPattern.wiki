@@ -12,7 +12,9 @@ __Definition:__
 * allows you to communicate and interact with two or more incompatible objects
 * promotes the reusability of older existing functionalities in your application
 
-<img src="https://github.com/JongkukJayLee/JavaSpringDesignPattern/blob/master/images/adapt/ad1.jpg" width="50%" height="50%">
+>Suppose you have different types of electric plugs such as cylindrical and rectangular plugs, as shown in the following figure. You can use an adapter in between to fit a rectangular plug in a cylindrical socket assuming voltage requirements are met:
+
+<img src="https://github.com/JongkukJayLee/JavaSpringDesignPattern/blob/master/images/adapt/ad1.jpg" width="65%" height="65%">
 
 (Source: Spring 5 Design Patterns)
 
