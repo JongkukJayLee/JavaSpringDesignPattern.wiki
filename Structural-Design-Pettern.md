@@ -1,12 +1,19 @@
 Adapter design pattern
 ----------------------
 
-Definition:
+* Book: https://proquestcombo-safaribooksonline-com.ezproxy.torontopubliclibrary.ca/book/programming/9781788299459/the-adapter-design-pattern/b7c80ce9_90bb_4ce6_9479_1c4b91bf87c0_xhtml
+
+* Video: https://www.linkedin.com/learning/spring-design-patterns/the-adapter-pattern?u=2169170
+
+
+__Definition:__
 
 * allows you to communicate and interact with two or more incompatible objects
 * promotes the reusability of older existing functionalities in your application
 
 (Source: Spring 5 Design Patterns)
+
+__Use in Spring:__
 
 * Used often in Spring integration when dealing with Channel Adapters for communication with different systems
 * Used in internal operations of AspectJ and used during load
