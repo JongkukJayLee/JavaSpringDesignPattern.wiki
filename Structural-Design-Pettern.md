@@ -7,13 +7,12 @@ __Reference:__
 
 * Video: https://www.linkedin.com/learning/spring-design-patterns/the-adapter-pattern?u=2169170
 
-
 __Definition:__
 
 * allows you to communicate and interact with two or more incompatible objects
 * promotes the reusability of older existing functionalities in your application
 
-![dp1](https://github.com/JongkukJayLee/JavaSpringDesignPattern/blob/master/images/adapt/ad1.jpg)
+<img src="https://github.com/JongkukJayLee/JavaSpringDesignPattern/blob/master/images/adapt/ad1.jpg" width="50%" height="50%">
 
 (Source: Spring 5 Design Patterns)
 
