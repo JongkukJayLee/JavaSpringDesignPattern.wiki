@@ -24,6 +24,15 @@ __Benifit:__
 
 (Source: Spring 5 Design Patterns)
 
+__UML diagram:__
+
+<img src="https://github.com/JongkukJayLee/JavaSpringDesignPattern/blob/master/images/adapt/ad3.jpg" width="65%" height="65%">
+
+* The Target Interface: This is the desired interface class that will be used by the clients
+* The Adapter class: This class is a wrapper class that implements the desired target interface and modifies the specific * request available from the Adaptee class
+* The Adaptee class: This is the class that is used by the Adapter class to reuse the existing functionalities and modify them for desired use
+* Client: This class will interact with the Adapter class
+
 __Create Strategy:__
 
 <img src="https://github.com/JongkukJayLee/JavaSpringDesignPattern/blob/master/images/adapt/ad2.jpg" width="65%" height="65%">
