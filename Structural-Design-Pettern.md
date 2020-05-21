@@ -7,7 +7,16 @@ __Reference:__
 
 * Video: https://www.linkedin.com/learning/spring-design-patterns/the-adapter-pattern?u=2169170
 
-__Definition:__
+__Definition__
+
+>Convert the interface of a class into another interface clients expect. Adapter lets classes work together that couldn't otherwise because of incompatible interfaces.
+>
+>-GoF Design Patterns: Elements of Reusable Object-Oriented Software
+
+
+
+
+__Benifit:__
 
 * allows you to communicate and interact with two or more incompatible objects
 * promotes the reusability of older existing functionalities in your application
