@@ -72,4 +72,15 @@ __Use in Spring:__
 (Source: Spring: Design Patterns from Linkedin Learning)
 
 
+__Other use cases of Adapter design pattern in Spring __
+
+* JpaVendorAdapter
+* HibernateJpaVendorAdapter
+* HandlerInterceptorAdapter
+* MessageListenerAdapter
+* SpringContextResourceAdapter
+* ClassPreProcessorAgentAdapter
+* RequestMappingHandlerAdapter
+* AnnotationMethodHandlerAdapter
+* WebMvcConfigurerAdapter
 
