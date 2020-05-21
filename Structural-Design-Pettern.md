@@ -1,6 +1,8 @@
 Adapter design pattern
 ----------------------
 
+__Reference:__
+
 * Book: https://proquestcombo-safaribooksonline-com.ezproxy.torontopubliclibrary.ca/book/programming/9781788299459/the-adapter-design-pattern/b7c80ce9_90bb_4ce6_9479_1c4b91bf87c0_xhtml
 
 * Video: https://www.linkedin.com/learning/spring-design-patterns/the-adapter-pattern?u=2169170
@@ -10,6 +12,8 @@ __Definition:__
 
 * allows you to communicate and interact with two or more incompatible objects
 * promotes the reusability of older existing functionalities in your application
+
+![dp1](https://github.com/JongkukJayLee/JavaSpringDesignPattern/blob/master/images/adapt/ad1.jpg)
 
 (Source: Spring 5 Design Patterns)
 
