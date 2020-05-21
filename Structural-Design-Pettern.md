@@ -13,9 +13,6 @@ __Definition__
 >
 >-GoF Design Patterns: Elements of Reusable Object-Oriented Software
 
-
-
-
 __Benifit:__
 
 * allows you to communicate and interact with two or more incompatible objects
@@ -26,6 +23,46 @@ __Benifit:__
 <img src="https://github.com/JongkukJayLee/JavaSpringDesignPattern/blob/master/images/adapt/ad1.jpg" width="65%" height="65%">
 
 (Source: Spring 5 Design Patterns)
+
+__Create Strategy:__
+
+<img src="https://github.com/JongkukJayLee/JavaSpringDesignPattern/blob/master/images/adapt/ad2.jpg" width="65%" height="65%">
+
+(1) Create two interfaces and concrete classes, which share the same method (in this case doAction)
+
+* We can say one is a source interface, and another is a target interface.
+* For example, a source interface is a legacy class, and a target interface is a new class.
+
+(2) Create an Adapter (Wrapper) class implementing the target interface
+
+(3) Inject the source class to the target class 
+
+(4) Override the methods of the target class, which redefine the methods of the source class.   
+
+
+>In the below source code, interfaces of Apple and Orange have different behaviors, but through redefining eat() method of Apple with peel() and eat(), we can reuse Orange interface like Apple interface in the same manner.
+
+```java
+public class AppleAdapter implements Apple {
+    private final Orange orange;
+
+    public AppleAdapter(Orange orange){
+        super();
+        this.orange = orange;
+    }
+
+    @Override
+    public String getVariety() {
+        return orange.getVariety();
+    }
+
+    @Override
+    public void eat() {
+        orange.peel();
+        orange.eat();
+    }
+}
+```
 
 __Use in Spring:__
 
