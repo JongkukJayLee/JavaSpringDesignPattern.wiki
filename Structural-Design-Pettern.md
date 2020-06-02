@@ -269,6 +269,24 @@ __Why Use This Pattern?__
 
 * Expensive operations need to be protected and only called when needed
 * Behavior needs to be added to a method when it is called in specific situations
+* Remote object access
+
+
+__Creation Strategy__
+
+(1) Start with an interface
+
+(2) Create real object to extend the interface
+
+(3) Create proxy object to extend the interface and keep and handle the real object
+
+(4) Create the object, add behavior, other protections as needed
+
+__Implementations?__
+
+* When doing Spring development, seldom if ever would you use a raw Java proxy
+* With Spring, you would leverage AOP
+* @Transactional, @Casheable, others
 
 __Use in Spring__
 
