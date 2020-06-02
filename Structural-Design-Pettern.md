@@ -251,3 +251,32 @@ __Other use cases of Decorator design pattern in Spring__
 * Weaving the advice into the Spring application. It uses the Decorator pattern via the __CGLib__ proxy. It works by generating a subclass of the target class at runtime.
 * BeanDefinitionDecorator : It is used to decorate the bean definition via applied custom attributes.
 * WebSocketHandlerDecorator: It is used to decorate a WebSocketHandler with additional behaviors.
+
+
+The Proxy pattern
+----------------------
+
+>Provide a surrogate or placeholder for another object to control access to it.
+>
+>-GOF Design Patterns
+
+* Use of a intermediary object in place of a real object
+* Intermediary protects the real object
+* Intermediary controls the instantiation of the real object
+* Intermediary can add behavior to real object
+
+__Why Use This Pattern?__
+
+* Expensive operations need to be protected and only called when needed
+* Behavior needs to be added to a method when it is called in specific situations
+
+__Use in Spring__
+
+* Every bean you create gets a proxy around it since Spring 4
+* Additional proxies are added, usullay through annotation
+* Creating proxies in Spring usually revolves around aspect-oriented programming
+* See Spring: Framework in Depth
+
+
+
+
