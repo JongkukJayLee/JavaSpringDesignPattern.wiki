@@ -305,4 +305,6 @@ __Use in Spring__
 * Creating proxies in Spring usually revolves around aspect-oriented programming
 * See Spring: Framework in Depth
 
+__Proxy pattern in the Spring Framework__
 
+Spring Framework uses the Proxy design pattern in the Spring AOP module transparently. As I have discussed in Chapter 1, Getting Started with Spring Framework 5.0 and Design Patterns. In Spring AOP, you create proxies of the object to apply cross cutting concern across the point cut in the Spring application. In the Spring, other modules also implement the Proxy pattern, such as RMI, Spring's HTTP Invoker, Hessian, and Burlap.
