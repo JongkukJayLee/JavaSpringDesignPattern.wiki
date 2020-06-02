@@ -137,59 +137,117 @@ __Create Strategy:__
 
 <img src="https://github.com/JongkukJayLee/JavaSpringDesignPattern/blob/master/images/decorator/dc1.jpg" width="65%" height="65%">
 
-(1) Create two interfaces and concrete classes, which share the same method (in this case doAction)
+(1) Create Base Class
 
-* We can say one is a source interface, and another is a target interface.
-* For example, a source interface is a legacy class, and a target interface is a new class.
-
-(2) Create an Adapter (Wrapper) class implementing the target interface
-
-(3) Inject the source class to the target class 
-
-(4) Override the methods of the target class, which redefine the methods of the source class.   
-
-
->In the below source code, interfaces of Apple and Orange have different behaviors, but through redefining eat() method of Apple with peel() and eat(), we can reuse Orange interface like Apple interface in the same manner.
+* Create Abstract Base Class (Pizza.java).
 
 ```java
-public class AppleAdapter implements Apple {
-    private final Orange orange;
+import java.math.BigDecimal;
 
-    public AppleAdapter(Orange orange){
+public abstract class Pizza {
+    protected String description;
+
+    public String getDescription(){
+        return description;
+    }
+
+    public abstract BigDecimal getCost();
+}
+```
+
+* Create Concrete Class (ThickCrustPizza.java).
+
+```java
+import java.math.BigDecimal;
+
+public class ThickCrustPizza extends Pizza{
+    public ThickCrustPizza(){
         super();
-        this.orange = orange;
+        this.description = "Thick Crust Pizza";
     }
 
     @Override
-    public String getVariety() {
-        return orange.getVariety();
-    }
-
-    @Override
-    public void eat() {
-        orange.peel();
-        orange.eat();
+    public BigDecimal getCost() {
+        return new BigDecimal(15.00);
     }
 }
 ```
 
+(2) Create Abstract Decorator Class (PizzaIngredient.java)
+
+```java
+package com.frankmoley.lil.designpatternsapp.decorator;
+
+public abstract class PizzaIngredient extends Pizza {
+    public abstract String getDescription();
+}
+```
+
+(3) Create Concrete Decorator Class (Pepperoni.java) 
+
+```java
+import java.math.BigDecimal;
+
+public class Pepperoni extends PizzaIngredient {
+    private Pizza pizza;
+    public Pepperoni(Pizza pizza){
+        super();
+        this.pizza = pizza;
+    }
+
+    @Override
+    public String getDescription() {
+        return this.pizza.getDescription() + " + pepperoni";
+    }
+
+    @Override
+    public BigDecimal getCost() {
+        return (new BigDecimal(1.50)).add(this.pizza.getCost());
+    }
+}
+```
+
+(4) Create Client class
+
+```java
+import org.junit.Test;
+
+public class DecoratorTest {
+
+    @Test
+    public void testDecorator(){
+        Pizza pizza = new ThickCrustPizza();
+        System.out.println(pizza.getDescription());
+        System.out.println(pizza.getCost());
+
+        Pepperoni pepperoni = new Pepperoni(pizza);
+        System.out.println(pepperoni.getDescription());
+        System.out.println(pepperoni.getCost());
+
+        Pepperoni doublePepperoni = new Pepperoni(pepperoni);
+        System.out.println(doublePepperoni.getDescription());
+        System.out.println(doublePepperoni.getCost());
+    }
+}
+```
+
+Result:
+
+<img src="https://github.com/JongkukJayLee/JavaSpringDesignPattern/blob/master/images/decorator/dc3.jpg" width="65%" height="65%">
+
 __Use in Spring:__
 
-* Used often in Spring integration when dealing with Channel Adapters for communication with different systems
-* Used in internal operations of AspectJ and used during load
+* The framework itself uses decorators
+* Injecting decorated objects is difficult in Spring because of how bean references work
+* The use of @Qualifier annotation becomes required
 
 (Source: Spring: Design Patterns from Linkedin Learning)
 
 
-__Other use cases of Adapter design pattern in Spring__
+__Other use cases of Decorator design pattern in Spring__
 
-* JpaVendorAdapter
-* HibernateJpaVendorAdapter
-* HandlerInterceptorAdapter
-* MessageListenerAdapter
-* SpringContextResourceAdapter
-* ClassPreProcessorAgentAdapter
-* RequestMappingHandlerAdapter
-* AnnotationMethodHandlerAdapter
-* WebMvcConfigurerAdapter
+>The Spring Framework uses the Decorator design pattern to build important functionalities such as transactions, cache synchronization, and security-related tasks.
 
+* Weaving the advice into the Spring application. It uses the Decorator pattern via the __CGLib__ proxy. It works by generating a subclass of the target class at runtime.
+* BeanDefinitionDecorator : It is used to decorate the bean definition via applied custom attributes.
+* WebSocketHandlerDecorator: It is used to decorate a WebSocketHandler with additional behaviors.
