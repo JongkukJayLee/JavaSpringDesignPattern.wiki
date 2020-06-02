@@ -93,3 +93,103 @@ __Other use cases of Adapter design pattern in Spring __
 * AnnotationMethodHandlerAdapter
 * WebMvcConfigurerAdapter
 
+-----------------------------------------------------------------------------------------------------------------
+
+The Decorator pattern
+----------------------
+
+__Reference:__
+
+* Book: https://proquestpubliclibrary-safaribooksonline-com.ezproxy.torontopubliclibrary.ca/book/programming/9781788299459/structural-design-patterns/875c8f4c_4531_48f2_9e2c_855829666f56_xhtml
+
+* Video: https://www.linkedin.com/learning/spring-design-patterns/the-decorator-pattern?u=2169170
+
+__Definition__
+
+>Attach additional responsibilities to an object dynamically. Decorators provide a flexible alternative to sub classing for extending functionality.
+>
+>-GoF Design Patterns
+
+* Adding functionalities and responsibilities to an object dynamically at runtime
+* Using Composition instead of inheritance
+* Inherited base classes compose new behavior and responsibility by becomming additive or decorated
+* Allows an object to be open for extension and closed for modification while still adding responsibilities
+
+__Benifit:__
+
+* Composition (Has-a relationship) over inheritance (Is-a relationship)
+* Add behavior without ocde modifications, support non breaking changes
+* Can also remove behavior through encapsulation via decoration
+* Known as Wrapper
+
+__UML diagram:__
+
+<img src="https://github.com/JongkukJayLee/JavaSpringDesignPattern/blob/master/images/decorator/dc2.jpg" width="65%" height="65%">
+
+The classes and objects participating in this pattern are:
+
+* Component (Account): It is an interface for objects that can have responsibilities added to them dynamically
+* ConcreteComponent (SavingAccount): It is a concrete class of component interface and it defines an object to which additional responsibilities can be attached
+* Decorator (AccountDecorator): It has a reference to a Component object and defines an interface that conforms to the interface of the component
+* ConcreteDecorator (SeniorCitizen and Privilege): It is a concrete implementation of Decorator and it adds responsibilities to the component
+
+__Create Strategy:__
+
+<img src="https://github.com/JongkukJayLee/JavaSpringDesignPattern/blob/master/images/decorator/dc1.jpg" width="65%" height="65%">
+
+(1) Create two interfaces and concrete classes, which share the same method (in this case doAction)
+
+* We can say one is a source interface, and another is a target interface.
+* For example, a source interface is a legacy class, and a target interface is a new class.
+
+(2) Create an Adapter (Wrapper) class implementing the target interface
+
+(3) Inject the source class to the target class 
+
+(4) Override the methods of the target class, which redefine the methods of the source class.   
+
+
+>In the below source code, interfaces of Apple and Orange have different behaviors, but through redefining eat() method of Apple with peel() and eat(), we can reuse Orange interface like Apple interface in the same manner.
+
+```java
+public class AppleAdapter implements Apple {
+    private final Orange orange;
+
+    public AppleAdapter(Orange orange){
+        super();
+        this.orange = orange;
+    }
+
+    @Override
+    public String getVariety() {
+        return orange.getVariety();
+    }
+
+    @Override
+    public void eat() {
+        orange.peel();
+        orange.eat();
+    }
+}
+```
+
+__Use in Spring:__
+
+* Used often in Spring integration when dealing with Channel Adapters for communication with different systems
+* Used in internal operations of AspectJ and used during load
+
+(Source: Spring: Design Patterns from Linkedin Learning)
+
+
+__Other use cases of Adapter design pattern in Spring __
+
+* JpaVendorAdapter
+* HibernateJpaVendorAdapter
+* HandlerInterceptorAdapter
+* MessageListenerAdapter
+* SpringContextResourceAdapter
+* ClassPreProcessorAgentAdapter
+* RequestMappingHandlerAdapter
+* AnnotationMethodHandlerAdapter
+* WebMvcConfigurerAdapter
+
