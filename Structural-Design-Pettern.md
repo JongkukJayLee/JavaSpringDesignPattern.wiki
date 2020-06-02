@@ -181,7 +181,7 @@ __Use in Spring:__
 (Source: Spring: Design Patterns from Linkedin Learning)
 
 
-__Other use cases of Adapter design pattern in Spring __
+__Other use cases of Adapter design pattern in Spring__
 
 * JpaVendorAdapter
 * HibernateJpaVendorAdapter
