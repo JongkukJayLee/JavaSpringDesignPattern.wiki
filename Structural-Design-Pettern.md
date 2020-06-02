@@ -265,12 +265,22 @@ The Proxy pattern
 * Intermediary controls the instantiation of the real object
 * Intermediary can add behavior to real object
 
+__UML Diagram__
+
+* Subject: Actual interface to be implemented by Proxy and RealSubject.
+* RealSubject: Real implementation of Subject. It is a real object that represented by the proxy.
+* Proxy: It is a proxy object and it is also the implementation of the real object Subject. It maintains the references to the real object.
+
+<img src="https://github.com/JongkukJayLee/JavaSpringDesignPattern/blob/master/images/decorator/dc4.jpg" width="65%" height="65%">
+
 __Why Use This Pattern?__
 
 * Expensive operations need to be protected and only called when needed
 * Behavior needs to be added to a method when it is called in specific situations
 * Remote object access
 
+* This pattern hides the actual object from the outside world.
+* This pattern can improve the performance because it is creating an object on demand.
 
 __Creation Strategy__
 
@@ -294,7 +304,5 @@ __Use in Spring__
 * Additional proxies are added, usullay through annotation
 * Creating proxies in Spring usually revolves around aspect-oriented programming
 * See Spring: Framework in Depth
-
-
 
 
